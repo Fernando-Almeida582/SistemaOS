@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+
+		<UseWindowsForms>true</UseWindowsForms>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<ApplicationIcon>Assets\sistema_os_documento_engrenagem.ico</ApplicationIcon>
+
+		<AssemblyName>SistemaOS</AssemblyName>
+		<RootNamespace>SistemaOS</RootNamespace>
+
+		<Version>1.0.3</Version>
+		<AssemblyVersion>1.0.3.0</AssemblyVersion>
+		<FileVersion>1.0.3.0</FileVersion>
+
+		<Product>Sistema de Ordens de Serviço</Product>
+		<Company>FHCAlmeida</Company>
+		<Copyright>Copyright © 2026</Copyright>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.31" />
+	</ItemGroup>
+
+</Project>
