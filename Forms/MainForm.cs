@@ -11,7 +11,7 @@ public sealed class MainForm : Form
 
     public MainForm()
     {
-        Text = "Sistema de Ordens de Serviço";
+        Text = "Central de OS";
         WindowState = FormWindowState.Maximized;
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         ShowIcon = true;
@@ -24,7 +24,7 @@ public sealed class MainForm : Form
 
         var brand = new Label
         {
-            Text = "SISTEMA OS",
+            Text = "CENTRAL DE OS",
             Dock = DockStyle.Top,
             Height = 80,
             TextAlign = ContentAlignment.MiddleCenter,

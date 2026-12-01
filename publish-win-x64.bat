@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ================================================
-echo   SISTEMA OS - PUBLICACAO WINDOWS x64
+echo   CENTRAL DE OS - PUBLICACAO WINDOWS x64
 echo ================================================
 echo.
 

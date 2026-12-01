@@ -1,6 +1,10 @@
-# Sistema de Ordens de Serviço
+# Central de OS
 
 Aplicativo desktop Windows, local/offline, desenvolvido em C# + .NET 8 WinForms com banco SQLite.
+
+## Baixar para Windows
+
+Baixe o ZIP portátil na [página de releases](https://github.com/Fernando-Almeida582/central-de-os/releases/latest), extraia o conteúdo e abra `SistemaOS.exe` no Windows x64. O pacote inclui o runtime .NET. Consulte **Primeiro acesso** para configurar a senha de administrador.
 
 ## O que já está nesta versão
 

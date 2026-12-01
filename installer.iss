@@ -1,5 +1,5 @@
-#define MyAppName "Sistema de Ordens de Serviço"
-#define MyAppVersion "1.0.4"
+#define MyAppName "Central de OS"
+#define MyAppVersion "1.0.5"
 #define MyAppPublisher "FHCAlmeida"
 #define MyAppExeName "SistemaOS.exe"
 
@@ -10,10 +10,10 @@ AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 
 DefaultDirName={autopf}\SistemaOS
-DefaultGroupName=Sistema OS
+DefaultGroupName=Central de OS
 
 OutputDir=installer
-OutputBaseFilename=SistemaOS_Setup_{#MyAppVersion}
+OutputBaseFilename=Central-de-OS_Setup_{#MyAppVersion}
 
 Compression=lzma
 SolidCompression=yes
@@ -43,14 +43,14 @@ Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 
-Name: "{group}\Sistema OS"; \
+Name: "{group}\Central de OS"; \
 Filename: "{app}\SistemaOS.exe"
 
-Name: "{autodesktop}\Sistema OS"; \
+Name: "{autodesktop}\Central de OS"; \
 Filename: "{app}\SistemaOS.exe"; \
 Tasks: desktopicon
 
 [Run]
 Filename: "{app}\SistemaOS.exe"; \
-Description: "Abrir Sistema OS"; \
+Description: "Abrir Central de OS"; \
 Flags: nowait postinstall skipifsilent

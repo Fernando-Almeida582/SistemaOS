@@ -11,7 +11,7 @@ public sealed class LoginForm : Form
 
     public LoginForm()
     {
-        Text = "Sistema OS - Login";
+        Text = "Central de OS - Login";
         StartPosition = FormStartPosition.CenterScreen;
 
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
@@ -43,7 +43,7 @@ public sealed class LoginForm : Form
 
         var title = new Label
         {
-            Text = "Sistema de Ordens de Serviço",
+            Text = "Central de OS",
             Font = Ui.TitleFont,
             AutoSize = true,
             TextAlign = ContentAlignment.MiddleCenter,
