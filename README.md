@@ -26,10 +26,9 @@ Aplicativo desktop Windows, local/offline, desenvolvido em C# + .NET 8 WinForms 
 
 ## Primeiro acesso
 
-- Usuário: `admin`
-- Senha: `admin123`
+No primeiro início, crie uma senha de pelo menos 12 caracteres para a conta local `admin` e entre com ela. Se a conta padrão antiga ainda estiver ativa com a senha original, o aplicativo pedirá que você defina uma nova senha antes de abrir o login.
 
-Altere a senha em **Configurações > Segurança** antes de usar em produção.
+Se uma conta usava a antiga senha fixa de redefinição, peça a um administrador para gerar outra em **Usuários > Redefinir senha**. O SQLite e seus backups ficam no perfil do Windows e podem conter dados de clientes. Controle o acesso a essas pastas.
 
 ## Pré-requisitos para desenvolver/publicar
 
@@ -61,7 +60,7 @@ A publicação é self-contained: o computador do usuário final não precisa te
 2. Instale o Inno Setup.
 3. Abra `installer.iss` no Inno Setup Compiler.
 4. Clique em **Compile**.
-5. O instalador será criado em `installer\SistemaOS_Setup_1.0.3.exe`.
+5. O instalador será criado em `installer\`. Use uma compilação atual do código, pois o instalador antigo no histórico é anterior à configuração segura de senhas.
 
 ## Onde ficam os dados
 

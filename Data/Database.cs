@@ -130,12 +130,6 @@ CREATE INDEX IF NOT EXISTS idx_equipment_client ON equipment(client_id);
 ";
         cmd.ExecuteNonQuery();
 
-        if (ScalarLong("SELECT COUNT(*) FROM users") == 0)
-        {
-            Execute("INSERT INTO users(name,login,password_hash,role,active) VALUES(@name,@login,@hash,'Administrador',1)",
-                ("@name", "Administrador"), ("@login", "admin"), ("@hash", SecurityService.HashPassword("admin123")));
-        }
-
         SeedSetting("company_name", "Minha Empresa");
         SeedSetting("company_document", "");
         SeedSetting("company_phone", "");
@@ -212,6 +206,8 @@ CREATE INDEX IF NOT EXISTS idx_equipment_client ON equipment(client_id);
 
     public static UserSession? Authenticate(string login, string password)
     {
+        if (SecurityService.IsLegacyDefault(password)) return null;
+
         using var cn = Open();
         using var cmd = cn.CreateCommand();
         cmd.CommandText = "SELECT id,name,login,password_hash,role FROM users WHERE login=@l AND active=1 LIMIT 1";
@@ -221,6 +217,28 @@ CREATE INDEX IF NOT EXISTS idx_equipment_client ON equipment(client_id);
         var hash = rd.GetString(3);
         if (!SecurityService.VerifyPassword(password, hash)) return null;
         return new UserSession(rd.GetInt64(0), rd.GetString(1), rd.GetString(2), rd.GetString(4));
+    }
+
+    internal static bool NeedsFirstAdministrator() => ScalarLong("SELECT COUNT(*) FROM users") == 0;
+
+    internal static string? GetLegacyAdministratorHash()
+    {
+        var hash = Scalar("SELECT password_hash FROM users WHERE login='admin' AND role='Administrador' AND active=1") as string;
+        return hash is not null && SecurityService.VerifyPassword("admin123", hash) ? hash : null;
+    }
+
+    internal static void SetFirstAdministratorPassword(string password, string? legacyHash)
+    {
+        var hash = SecurityService.HashPassword(password);
+        if (legacyHash is null)
+        {
+            Execute("INSERT INTO users(name,login,password_hash,role,active) SELECT 'Administrador','admin',@hash,'Administrador',1 WHERE NOT EXISTS (SELECT 1 FROM users)",
+                ("@hash", hash));
+            return;
+        }
+
+        Execute("UPDATE users SET password_hash=@hash WHERE login='admin' AND role='Administrador' AND active=1 AND password_hash=@legacy",
+            ("@hash", hash), ("@legacy", legacyHash));
     }
 
     public static List<LookupItem> Lookup(string sql, params (string Name, object? Value)[] p)

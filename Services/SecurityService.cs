@@ -4,6 +4,12 @@ namespace SistemaOS.Services;
 
 public static class SecurityService
 {
+    public const int MinimumPasswordLength = 12;
+
+    internal static bool IsLegacyDefault(string password) => password is "admin123" or "123456";
+
+    internal static string GenerateTemporaryPassword() => Convert.ToHexString(RandomNumberGenerator.GetBytes(12));
+
     public static string HashPassword(string password)
     {
         var salt = RandomNumberGenerator.GetBytes(16);

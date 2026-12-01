@@ -116,7 +116,7 @@ public sealed class LoginForm : Form
 
         var firstAccess = new Label
         {
-            Text = "Primeiro acesso: admin / admin123",
+            Text = "Use a senha definida para a sua conta.",
             AutoSize = true,
             ForeColor = Color.Gray,
 
