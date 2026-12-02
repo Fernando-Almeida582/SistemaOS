@@ -369,3 +369,8 @@ FodyWeavers.xsd
 *.sqlite*
 /installer/*.exe
 /publish/
+
+# macOS build products
+macOS/build/
+macOS/dist/
+.DS_Store

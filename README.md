@@ -109,3 +109,8 @@ Assim, atualizar/reinstalar o aplicativo não precisa apagar o banco, pois os da
 - As grades agora criam explicitamente colunas de texto em vez de depender da inferência automática do WinForms.
 - Correção aplicada a Clientes, Equipamentos, Técnicos, Usuários, Dashboard, Ordens de Serviço e Histórico.
 - Adicionado tratamento de `DataError` como proteção adicional para impedir a caixa de exceção padrão do DataGridView.
+
+
+## Prévia para macOS (Intel e Apple Silicon)
+
+A implementação nativa universal para macOS 14 ou superior está em [`macOS/`](macOS/README.md). Consulte o guia para compilar, instalar e conhecer os recursos e limitações da prévia. Esta edição ainda precisa de validação real e não substitui as releases estáveis para Windows.
